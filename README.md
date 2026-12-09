@@ -33,7 +33,7 @@ The app is deployed to Cloudflare Pages (project `markdown-preview-hfps`):
 npm run deploy
 ```
 
-This builds the app and publishes `dist/` with Wrangler. The deploy script calls `bun run build`, so Bun must be installed.
+This builds the app and publishes `dist/` as a Pages direct upload to the production branch (`main`). `cf` cannot upload Pages assets yet (`cf pages deploy` does not upload), so the script runs `npx wrangler pages deploy`; Wrangler is not a project dependency and needs no config file. Sign in with `wrangler login` or set `CLOUDFLARE_API_TOKEN` (from `skv`). The script calls `bun run build`, so Bun must be installed. Other Cloudflare tasks (domains, project settings) use `cf pages ...`.
 
 ## Sync server
 
